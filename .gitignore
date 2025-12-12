@@ -1,0 +1,47 @@
+# Ignore Flutter build artifacts
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+.metadata
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local database (for testing)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Coverage
+coverage/
+
+# Secrets (if you add them later)
+*.env
+secrets/
+
+# Development notes and documentation (not for repo)
+*.pdf
+pdf_content.txt
+MVP.md
+db.md
+
+# Assets in root (logo will be in assets/ folder)
+/*.png
+/*.jpg
+/*.jpeg
