@@ -62,7 +62,7 @@ jobs:
       - name: Create macOS ZIP
         run: |
           cd build/macos/Build/Products/Release
-          zip -r ../../../../../PersonalTask-macOS.zip "personal_task.app"
+          zip -r ../../../../../PersonalTask-macOS.zip "Personal Task.app"
 
       # NOTE: Code signing and notarization would go here
       # Requires Apple Developer Account ($99/year)
