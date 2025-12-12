@@ -150,13 +150,59 @@ jobs:
             - **macOS**: `PersonalTask-macOS.zip`
             - **Linux**: `PersonalTask-Linux.tar.gz`
             
+            ### 📦 Instalación
+            
+            #### Windows
+            1. Extrae el ZIP
+            2. Ejecuta `personal_task.exe`
+            
+            #### macOS
+            1. Extrae el ZIP
+            2. Arrastra `Personal Task.app` a Aplicaciones
+            3. Si macOS bloquea la app: **Preferencias > Seguridad** y permite la app
+            
+            #### Linux
+            
+            **Ejecución simple:**
+            ```bash
+            tar -xzf PersonalTask-Linux.tar.gz
+            ./personal_task
+            ```
+            
+            **Instalación en el sistema:**
+            ```bash
+            # Extrae e instala en /opt
+            tar -xzf PersonalTask-Linux.tar.gz
+            sudo mkdir -p /opt/personal-task
+            sudo mv personal_task lib data /opt/personal-task/
+            
+            # Crea enlace simbólico
+            sudo ln -s /opt/personal-task/personal_task /usr/local/bin/personal-task
+            
+            # Crea entrada en el menú
+            sudo tee /usr/share/applications/personal-task.desktop > /dev/null <<EOF
+            [Desktop Entry]
+            Name=Personal Task
+            Comment=Time Tracker Application
+            Exec=/opt/personal-task/personal_task
+            Icon=/opt/personal-task/data/flutter_assets/assets/icons/logo.png
+            Terminal=false
+            Type=Application
+            Categories=Utility;Office;
+            EOF
+            
+            sudo update-desktop-database
+            ```
+            
+            Ahora puedes ejecutar desde terminal: `personal-task` o desde el menú de aplicaciones.
+            
             ### ⚠️ Notas Importantes
             
-            **Windows**: Si SmartScreen muestra una advertencia, haz clic en "Más información" y luego "Ejecutar de todas formas". La aplicación no está firmada digitalmente porque somos un desarrollador independiente.
+            **Windows**: Si SmartScreen muestra una advertencia, haz clic en "Más información" y luego "Ejecutar de todas formas". La aplicación no está firmada digitalmente porque soy un desarrollador independiente.
             
             **macOS**: Si Gatekeeper bloquea la app, ve a **Preferencias del Sistema > Seguridad y Privacidad** y permite la aplicación manualmente.
             
-            **Linux**: Extrae el archivo y ejecuta `./personal_task` desde la terminal.
+            **Linux**: La aplicación requiere GTK 3.0. En la mayoría de distribuciones ya está instalado.
             
             ### 🐛 Reportar Problemas
             

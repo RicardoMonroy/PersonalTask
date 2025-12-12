@@ -50,7 +50,7 @@ Descarga la última versión desde [GitHub Releases](https://github.com/RicardoM
 2. Extrae el archivo ZIP
 3. Ejecuta `personal_task.exe`
 
-> **Nota**: Windows SmartScreen puede mostrar una advertencia porque la aplicación no está firmada digitalmente. Haz clic en "Más información" y luego en "Ejecutar de todas formas". Somos un desarrollador independiente seguro.
+> **Nota**: Windows SmartScreen puede mostrar una advertencia porque la aplicación no está firmada digitalmente. Haz clic en "Más información" y luego en "Ejecutar de todas formas". Soy un desarrollador independiente y la aplicación es segura.
 
 #### macOS
 1. Descarga `PersonalTask-macOS.zip`
@@ -58,17 +58,56 @@ Descarga la última versión desde [GitHub Releases](https://github.com/RicardoM
 3. Arrastra `Personal Task.app` a tu carpeta Aplicaciones
 4. Si macOS bloquea la app, ve a **Preferencias del Sistema > Seguridad y Privacidad** y permite la aplicación
 
-> **Nota**: La app no está notarizada por Apple. Estamos trabajando en obtener la certificación oficial.
+> **Nota**: La app no está notarizada por Apple. Estoy trabajando en obtener la certificación oficial.
 
 #### Linux
+
+**Opción 1: Ejecución Simple**
 1. Descarga `PersonalTask-Linux.tar.gz`
 2. Extrae el archivo: `tar -xzf PersonalTask-Linux.tar.gz`
 3. Ejecuta: `./personal_task`
 
-O usa el AppImage (próximamente):
+**Opción 2: Instalación en el Sistema**
+
+Para instalar la aplicación en `/opt` y hacerla accesible desde cualquier lugar:
+
 ```bash
-chmod +x PersonalTask-x86_64.AppImage
-./PersonalTask-x86_64.AppImage
+# 1. Extrae el archivo
+tar -xzf PersonalTask-Linux.tar.gz
+
+# 2. Mueve a /opt (requiere sudo)
+sudo mkdir -p /opt/personal-task
+sudo mv personal_task lib data /opt/personal-task/
+
+# 3. Crea un enlace simbólico en /usr/local/bin
+sudo ln -s /opt/personal-task/personal_task /usr/local/bin/personal-task
+
+# 4. Crea un archivo .desktop para el menú de aplicaciones
+sudo tee /usr/share/applications/personal-task.desktop > /dev/null <<EOF
+[Desktop Entry]
+Name=Personal Task
+Comment=Time Tracker Application
+Exec=/opt/personal-task/personal_task
+Icon=/opt/personal-task/data/flutter_assets/assets/icons/logo.png
+Terminal=false
+Type=Application
+Categories=Utility;Office;
+EOF
+
+# 5. Actualiza la base de datos de aplicaciones
+sudo update-desktop-database
+```
+
+Ahora puedes ejecutar la aplicación desde:
+- Terminal: `personal-task`
+- Menú de aplicaciones: Busca "Personal Task"
+
+**Para desinstalar:**
+```bash
+sudo rm /usr/local/bin/personal-task
+sudo rm /usr/share/applications/personal-task.desktop
+sudo rm -rf /opt/personal-task
+sudo update-desktop-database
 ```
 
 ## 🛠️ Desarrollo
